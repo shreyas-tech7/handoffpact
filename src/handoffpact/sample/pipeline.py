@@ -267,6 +267,9 @@ def run_turn(ticket: dict, use_contracts: bool = True, mode: str = "stop", fault
     handoff after the producer writes it and before the contract check reads it.
     Blast radius counts the later steps that finish on corrupted data, plus delivery.
     """
+    if mode not in ("stop", "warn"):
+        # Fail closed: a typo such as "Stop" must not quietly turn into warn mode.
+        raise ValueError(f"mode must be 'stop' or 'warn', not {mode!r}")
     run = Run()
     cs = contracts()
     corrupted = False
