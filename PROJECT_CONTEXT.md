@@ -4,7 +4,7 @@
 handoffpact checks every message one agent passes to another against a TOML contract. It stops a bad handoff before the next agent acts on it, and a benchmark measures detection, false alarms and blast radius with and without contracts.
 
 ## Status
-v0.1.0-rc1 release candidate. All Done-means items pass. See PROGRESS.md.
+v0.1.0-rc1 release candidate, a finished portfolio piece in maintenance. All Done-means items pass. See PROGRESS.md.
 
 ## Stack
 Python 3.11 or newer, standard library only at runtime (`tomllib`, `dataclasses`). pytest and ruff for development. No network, no keys, no model downloads.
@@ -23,6 +23,8 @@ Python 3.11 or newer, standard library only at runtime (`tomllib`, `dataclasses`
 - `src/handoffpact/sample/` pipeline, semantic checks, four contracts, invented policy corpus.
 - `examples/contract_test/` the plugin example with a planted drift.
 - `tests/` offline tests. `results/` benchmark JSON. `docs/` generated and written docs.
+- `AGENTS.md` shared agent rules and commands. `RUNBOOK.md` start, stop, roll back, health, errors.
+- `SCOPE.md` and `evals/cases.jsonl` what the sample agents may do, with the tests that prove it.
 
 ## Rules
 - Never type numbers into the README. Run `handoffpact readme`.
@@ -30,6 +32,11 @@ Python 3.11 or newer, standard library only at runtime (`tomllib`, `dataclasses`
 - Keep the library small: one file for the checker, one for the decorator, one for the plugin.
 - Run gitleaks before each commit. Tests must stay offline (conftest guard).
 - No em dashes, no dashes as punctuation, no semicolons in prose (tests/test_repo.py checks).
+
+## Next work
+1. A record mode run with a real model on a free tier, to test the scripted fault mix.
+2. Check `intent` against the ticket text, not only the enum (see README Limits).
+3. Track `.items()` and `dict()` reads in `TrackedDict`.
 
 ## Skills that fit
 superpowers test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review. Ponytail rules for code. Humanizer rules for docs.
