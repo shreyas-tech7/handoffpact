@@ -1,5 +1,19 @@
 # Decisions
 
+Newest entry on top, right after the --- line. New entries use the D-00X format. The one line entries below the new ones are the original build log, kept as written.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. Added AGENTS.md, RUNBOOK.md, SCOPE.md, evals/cases.jsonl and .gitattributes, a hygiene CI job (required files, no tracked env files, gitleaks), and made `run_turn` refuse an unknown mode.
+- Why: Every repo now has the same agent rules, the same safety checks in CI and a runbook. `run_turn` treated any mode other than "stop" as warn mode, so a typo let bad handoffs through.
+- Options we skipped: Moving the existing one line entries into the new format (it would rewrite history for no gain). Mapping unknown modes to stop mode (an error is clearer than a silent guess).
+- Undo cost: low. Revert the merge commit.
+
+## Original build log
+
 One line per choice: the options weighed and the reason.
 
 - 2026-11-21 Name: `handoffpact`. pypi.org/pypi/handoffpact/json answered 404 and registry.npmjs.org/handoffpact answered 404 on 2026-11-21, and the brief's search on 2026-11-20 found no well-known project. Backup `pactline` not needed. The repo name matches.

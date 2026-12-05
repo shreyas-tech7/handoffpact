@@ -61,6 +61,7 @@ Agents pass messages to each other. Each message is a handoff. A contract says w
 - `test_plugin.py` runs the example suite with pytester and expects the planted drift to fail.
 - `test_docsgen.py` checks the pages and the mermaid escaping.
 - `test_repo.py` checks the README parts, the generated numbers, the writing rules and the shipped files.
+- `test_evals.py` checks that every case in `evals/cases.jsonl` names a test that exists.
 
 ## Example (examples/contract_test)
 
@@ -80,5 +81,9 @@ Agents pass messages to each other. Each message is a handoff. A contract says w
 ## Memory files
 
 - `PROGRESS.md`, `BLOCKERS.md`, `DECISIONS.md` and `feature_list.json` let a new session resume.
-- `PROJECT_CONTEXT.md` is the short map. `CLAUDE.md` gives the read order.
+- `PROJECT_CONTEXT.md` is the short map. `CLAUDE.md` gives the read order and loads `AGENTS.md`.
+- `AGENTS.md` holds the shared agent rules and this repo's commands.
+- `RUNBOOK.md` says how to start, stop, roll back and check the tool.
+- `SCOPE.md` says what the sample agents may do. `evals/cases.jsonl` lists behaviour cases, each tied to a test.
+- `.gitattributes` sets LF line endings and marks images as binary. The CI hygiene job checks the required files, refuses tracked env files and runs gitleaks.
 - `docs/build/BUILD_PROMPT.md` is the brief, word for word.

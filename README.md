@@ -126,6 +126,28 @@ Check one message from the command line:
 
 The pytest plugin loads through an entry point. Any test can ask for the `handoff_pact` fixture and replay recorded producer outputs into a consumer. It fails on producer drift, on a consumer crash, and on consumer drift, which means the consumer reads a field the contract does not promise. The example in [examples/contract_test](examples/contract_test/test_drifted_draft.py) plants that drift: a drafter that reads `customer_tier` with `.get()`. A plain unit test passes. The contract test fails.
 
+### Environment variables
+
+No keys are needed. `.env.example` lists `GROQ_API_KEY` and `OPENROUTER_API_KEY` for a future record mode with a real model. Nothing reads them yet.
+
+### Deploy
+
+There is nothing to deploy. handoffpact is a library, a command line tool and a pytest plugin that run on your machine. Day to day steps are in [RUNBOOK.md](RUNBOOK.md).
+
+### Folder map
+
+| Folder | What is in it |
+| --- | --- |
+| `src/handoffpact/` | The checker, the decorator, the pytest plugin, the benchmark and the command line |
+| `src/handoffpact/sample/` | The four agent sample pipeline, its contracts and an invented policy corpus |
+| `examples/contract_test/` | The plugin example with a planted drift |
+| `tests/` | The pytest suite. It runs offline |
+| `results/` | Benchmark results. This README reads its numbers from here |
+| `evals/` | Behaviour cases for the contracts and the sample agents |
+| `docs/` | Walkthrough, contract pages, release check and the build prompt |
+
+Agent rules are in [AGENTS.md](AGENTS.md). What the sample agents may do is in [SCOPE.md](SCOPE.md).
+
 ## Limits
 
 - The faults come from a script, not from real models. Real model errors may cluster in ways this mix does not show. The mix is balanced across seven fault types by design.

@@ -96,3 +96,10 @@ def test_decorator_on_the_sample_agents():
     )
     with pytest.raises(HandoffBlocked):
         broken(inp)
+
+
+def test_unknown_mode_is_refused():
+    """Broken case: a typo in the mode would let a bad handoff through as if in warn mode."""
+    ticket = p.make_scenario(3)["tickets"][1]
+    with pytest.raises(ValueError):
+        p.run_turn(ticket, mode="Stop")
